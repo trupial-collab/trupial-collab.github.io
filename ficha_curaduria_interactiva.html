@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Curaduría — Rococó y Neoclasicismo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F2EA;
+    --ink: #1A1410;
+    --gold: #B8922A;
+    --gold-light: #F5E8C8;
+    --rust: #8B3A2A;
+    --slate: #2C3E50;
+    --blue-deep: #1A2B4A;
+    --blue-mid: #2E4A7A;
+    --blue-light: #D6E4F5;
+    --warm-gray: #8A8078;
+    --divider: #DDD5C8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background: linear-gradient(160deg, #0D1117 0%, #1A1410 40%, #1A2B4A 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 50%, rgba(184,146,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(46,74,122,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(135deg, #F7F2EA 30%, #B8922A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: var(--warm-gray);
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 3rem;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-pill {
+    padding: 0.55rem 1.4rem;
+    border: 1px solid rgba(184,146,42,0.4);
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    background: transparent;
+  }
+  .nav-pill:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--warm-gray);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 1rem;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-full { max-width: 100%; padding: 5rem 0; }
+  .section-full > .inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: rgba(247,242,234,0.7);
+    max-width: 680px;
+    line-height: 1.8;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--divider);
+    opacity: 0.2;
+    margin: 0;
+  }
+
+  /* ── CONTEXTO TIMELINE ── */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    gap: 0 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+  .timeline-spine {
+    background: linear-gradient(to bottom, var(--gold), var(--blue-mid));
+    grid-row: 1 / span 10;
+    grid-column: 2;
+    border-radius: 2px;
+  }
+  .tl-item {
+    padding: 1rem 0 1.5rem;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    top: 1.3rem;
+  }
+  .tl-left { text-align: right; padding-right: 1.5rem; }
+  .tl-left::before { right: -2.05rem; background: var(--gold); border: 2px solid var(--ink); }
+  .tl-right { padding-left: 1.5rem; }
+  .tl-right::before { left: -2.05rem; background: var(--blue-mid); border: 2px solid var(--ink); }
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .tl-right .tl-year { color: #7AA8D8; }
+  .tl-text { font-size: 0.85rem; color: rgba(247,242,234,0.65); line-height: 1.6; }
+
+  /* ── OBRA SECTION ── */
+  .obra-section {
+    padding: 6rem 0;
+  }
+  .obra-section.rococo { background: linear-gradient(180deg, var(--ink) 0%, #1C1408 50%, var(--ink) 100%); }
+  .obra-section.neoclasico { background: linear-gradient(180deg, var(--ink) 0%, #0D1827 50%, var(--ink) 100%); }
+
+  .obra-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .obra-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .obra-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.12;
+    flex-shrink: 0;
+  }
+  .rococo .obra-number { color: var(--gold); }
+  .neoclasico .obra-number { color: #7AA8D8; }
+
+  .obra-title-block .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 0.6rem;
+  }
+  .rococo .tag { background: rgba(184,146,42,0.2); color: var(--gold); }
+  .neoclasico .tag { background: rgba(46,74,122,0.3); color: #7AA8D8; }
+
+  .obra-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .obra-title-block .autor {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  .obra-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* ── IMAGEN CON HOTSPOTS ── */
+  .img-wrapper {
+    position: relative;
+    border-radius: 4px;
+    overflow: visible;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .img-wrapper img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    filter: brightness(0.92) contrast(1.05);
+  }
+
+  /* hotspot dot */
+  .hs {
+    position: absolute;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    z-index: 10;
+    transition: transform 0.2s;
+    border: 2px solid rgba(255,255,255,0.6);
+  }
+  .hs:hover { transform: scale(1.15); }
+  .hs::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0.35;
+    animation: pulse-ring 2s infinite;
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.4; }
+    70% { transform: scale(1.3); opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .hs-gold { background: var(--gold); color: var(--ink); }
+  .hs-blue { background: var(--blue-mid); color: #fff; }
+
+  /* tooltip popup */
+  .hs-popup {
+    display: none;
+    position: absolute;
+    z-index: 100;
+    width: 240px;
+    background: #1C1810;
+    border: 1px solid rgba(184,146,42,0.35);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    pointer-events: none;
+  }
+  .hs-popup.blue-border { border-color: rgba(46,74,122,0.6); }
+  .hs-popup.active { display: block; pointer-events: auto; }
+  .hs-popup .pop-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .hs-popup.blue-border .pop-title { color: #7AA8D8; }
+  .hs-popup .pop-text {
+    font-size: 0.82rem;
+    color: rgba(247,242,234,0.75);
+    line-height: 1.6;
+  }
+  .pop-close {
+    position: absolute;
+    top: 0.5rem; right: 0.6rem;
+    background: none; border: none;
+    color: var(--warm-gray);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* popup position helpers */
+  .pop-right { left: 110%; top: 50%; transform: translateY(-50%); }
+  .pop-left { right: 110%; top: 50%; transform: translateY(-50%); }
+  .pop-below { top: 110%; left: 50%; transform: translateX(-50%); }
+  .pop-above { bottom: 110%; left: 50%; transform: translateX(-50%); }
+
+  /* ── FICHA TÉCNICA / INFO ── */
+  .info-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .ficha {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 1.4rem 1.5rem;
+  }
+  .ficha-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .rococo .ficha-title { color: var(--gold); }
+  .neoclasico .ficha-title { color: #7AA8D8; }
+
+  .ficha-row {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ficha-row:last-child { border-bottom: none; }
+  .ficha-key { color: var(--warm-gray); min-width: 90px; flex-shrink: 0; }
+  .ficha-val { color: var(--cream); }
+
+  .context-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 1.4rem 1.5rem;
+  }
+  .context-card p {
+    font-size: 0.87rem;
+    color: rgba(247,242,234,0.68);
+    line-height: 1.75;
+    margin-bottom: 0.8rem;
+  }
+  .context-card p:last-child { margin-bottom: 0; }
+  .context-card strong { color: var(--cream); font-weight: 500; }
+
+  .hint-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    padding: 0.6rem 0;
+  }
+  .hint-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 600; flex-shrink: 0;
+  }
+
+  /* ── COMPARACIÓN ── */
+  .compare-section {
+    background: #0D1117;
+    padding: 6rem 0;
+  }
+  .compare-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-top: 3rem;
+  }
+  .compare-col-head {
+    padding: 1rem 1.2rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .cch-left { color: var(--gold); text-align: right; }
+  .cch-right { color: #7AA8D8; }
+  .compare-row-item {
+    display: contents;
+  }
+  .c-left {
+    background: rgba(184,146,42,0.06);
+    border: 1px solid rgba(184,146,42,0.1);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    color: rgba(247,242,234,0.7);
+    line-height: 1.6;
+    text-align: right;
+    margin-bottom: 6px;
+  }
+  .c-mid {
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    writing-mode: vertical-rl;
+    margin-bottom: 6px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .c-right {
+    background: rgba(46,74,122,0.1);
+    border: 1px solid rgba(46,74,122,0.15);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    color: rgba(247,242,234,0.7);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  /* ── CONCLUSIÓN ── */
+  .conclusion {
+    padding: 7rem 2rem;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .conclusion blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    margin: 2rem 0;
+    opacity: 0.9;
+  }
+  .conclusion p {
+    font-size: 0.9rem;
+    color: rgba(247,242,234,0.55);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.06em;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .obra-layout { grid-template-columns: 1fr; }
+    .timeline-grid { grid-template-columns: 1fr 2px; }
+    .tl-left { display: none; }
+    .tl-right { grid-column: 1; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .c-left { border-radius: 8px; border-right: 1px solid rgba(184,146,42,0.1); text-align: left; }
+    .c-right { border-radius: 8px; border-left: 1px solid rgba(46,74,122,0.15); }
+    .c-mid { writing-mode: horizontal-tb; height: 30px; border: none; background: none; }
+    .compare-col-head { display: none; }
+    .pop-right, .pop-left { left: 50%; right: auto; top: 110%; transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<div class="hero">
+  <p class="hero-eyebrow">Historia del Arte y el Diseño III &nbsp;·&nbsp; Actividad N° 2</p>
+  <h1 class="hero-title">Del Placer<br>a la Revolución</h1>
+  <p class="hero-subtitle">Rococó y Neoclasicismo en el siglo XVIII</p>
+  <p class="hero-meta">Ficha de Curaduría Interactiva &nbsp;·&nbsp; Museo Imaginario del Siglo XVIII</p>
+  <nav class="nav-pills">
+    <a href="#contexto" class="nav-pill">Contexto histórico</a>
+    <a href="#boucher" class="nav-pill">Boucher 1751</a>
+    <a href="#david" class="nav-pill">David 1793</a>
+    <a href="#comparacion" class="nav-pill">Comparación</a>
+    <a href="#conclusion" class="nav-pill">Conclusión</a>
+  </nav>
+  <div class="scroll-hint">Explorá</div>
+</div>
+
+<!-- ══ CONTEXTO ═══════════════════════════════════════════════════ -->
+<section id="contexto">
+  <div class="section-label">El escenario</div>
+  <h2 class="section-title">Europa en el siglo XVIII</h2>
+  <p class="section-body">En menos de cien años, una sociedad organizada en torno al privilegio absoluto fue sacudida por la Ilustración y la Revolución. El arte fue el espejo más fiel de esa transformación.</p>
+
+  <div class="timeline-grid">
+    <!-- izquierda: Rococó -->
+    <div class="tl-item tl-left">
+      <span class="tl-year">1715</span>
+      <p class="tl-text">Muere Luis XIV. La corte migra a París. Nace el Rococó como estilo íntimo y sensual de la aristocracia.</p>
+    </div>
+    <div class="timeline-spine" style="grid-row: 1 / span 6;"></div>
+    <div style="grid-column:3"></div>
+
+    <div style="grid-column:1"></div>
+    <div style="grid-column:2"></div>
+    <div class="tl-item tl-right">
+      <span class="tl-year">1748</span>
+      <p class="tl-text">Excavaciones en Pompeya reavivan el interés por la Antigüedad. Nace el impulso Neoclásico.</p>
+    </div>
+
+    <div class="tl-item tl-left">
+      <span class="tl-year">1751</span>
+      <p class="tl-text">Boucher pinta <em>La toilette de Venus</em> para Madame de Pompadour. El Antiguo Régimen en su apogeo.</p>
+    </div>
+    <div style="grid-column:2"></div>
+    <div style="grid-column:3"></div>
+
+    <div style="grid-column:1"></div>
+    <div style="grid-column:2"></div>
+    <div class="tl-item tl-right">
+      <span class="tl-year">1759–81</span>
+      <p class="tl-text">Diderot publica sus <em>Salones</em>: ataca a Boucher por pintar figuras "sin alma, sin dignidad, sin verdad".</p>
+    </div>
+
+    <div style="grid-column:1"></div>
+    <div style="grid-column:2"></div>
+    <div class="tl-item tl-right">
+      <span class="tl-year">1789</span>
+      <p class="tl-text">Revolución Francesa. La aristocracia pierde todo poder. El Neoclasicismo se convierte en el arte de la República.</p>
+    </div>
+
+    <div class="tl-item tl-left">
+      <span class="tl-year">1793</span>
+      <p class="tl-text">David pinta <em>La muerte de Marat</em> por encargo de la Convención Nacional. El arte como propaganda revolucionaria.</p>
+    </div>
+    <div style="grid-column:2"></div>
+    <div style="grid-column:3"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ BOUCHER ════════════════════════════════════════════════════ -->
+<div class="obra-section rococo" id="boucher">
+  <div class="obra-inner">
+    <div class="obra-header">
+      <div class="obra-number">01</div>
+      <div class="obra-title-block">
+        <span class="tag">Rococó</span>
+        <h2>La toilette de Venus</h2>
+        <p class="autor">François Boucher &nbsp;·&nbsp; 1751 &nbsp;·&nbsp; The Metropolitan Museum of Art, Nueva York</p>
+      </div>
+    </div>
+
+    <div class="obra-layout">
+      <!-- imagen con hotspots -->
+      <div class="img-wrapper">
+        <!-- Imagen de Venus (placeholder SVG del análisis visual previo) -->
+        <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;border-radius:4px;">
+          <defs>
+            <radialGradient id="bg1" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#e8d4c0"/>
+              <stop offset="100%" stop-color="#b09060"/>
+            </radialGradient>
+            <radialGradient id="sky1" cx="50%" cy="20%" r="70%">
+              <stop offset="0%" stop-color="#c8daf0"/>
+              <stop offset="100%" stop-color="#a0b8d8"/>
+            </radialGradient>
+          </defs>
+          <!-- fondo cielo -->
+          <rect width="400" height="520" fill="url(#sky1)"/>
+          <!-- nubes decorativas -->
+          <ellipse cx="70" cy="80" rx="70" ry="40" fill="#f0eadc" opacity="0.7"/>
+          <ellipse cx="330" cy="60" rx="60" ry="35" fill="#f0eadc" opacity="0.6"/>
+          <ellipse cx="200" cy="40" rx="80" ry="30" fill="#fff8f0" opacity="0.55"/>
+          <ellipse cx="150" cy="100" rx="50" ry="25" fill="#f5ece0" opacity="0.5"/>
+          <!-- cortina izquierda -->
+          <path d="M0 0 Q50 100 30 520 L0 520Z" fill="#c07080" opacity="0.55"/>
+          <path d="M0 0 Q35 80 18 520 L0 520Z" fill="#d08090" opacity="0.35"/>
+          <!-- cortina derecha -->
+          <path d="M400 0 Q350 120 370 520 L400 520Z" fill="#c07080" opacity="0.45"/>
+          <!-- tela rosa que cae bajo Venus -->
+          <path d="M60 300 Q200 270 340 300 L340 520 L60 520Z" fill="#e8a8b8" opacity="0.45"/>
+          <!-- sábana/tela blanca -->
+          <path d="M80 340 Q200 310 320 340 L320 520 L80 520Z" fill="#f5f0e8" opacity="0.7"/>
+          <!-- cuerpo Venus reclinado -->
+          <ellipse cx="195" cy="340" rx="100" ry="30" fill="#f5d4b0"/>
+          <!-- torso -->
+          <path d="M120 300 Q195 270 265 295 Q270 320 255 335 Q195 345 135 330Z" fill="#f5d4b0"/>
+          <!-- piernas -->
+          <path d="M130 340 Q160 375 195 365 Q230 360 275 345" stroke="#f0c8a0" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <!-- brazo derecho alzado con espejo -->
+          <path d="M258 295 Q280 265 295 230" stroke="#f0c8a0" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <!-- espejo ovalado -->
+          <ellipse cx="302" cy="215" rx="28" ry="34" fill="#c8e0f0" opacity="0.85"/>
+          <ellipse cx="302" cy="215" rx="22" ry="27" fill="#dceef8"/>
+          <ellipse cx="300" cy="212" rx="9" ry="10" fill="#f0d4b0" opacity="0.6"/>
+          <!-- cabeza Venus -->
+          <circle cx="165" cy="272" r="22" fill="#f5d4b0"/>
+          <!-- cabello rubio dorado -->
+          <path d="M145 258 Q162 238 182 248 Q190 260 185 272" fill="#c8a030"/>
+          <path d="M144 260 Q155 244 165 246" fill="#d8b040"/>
+          <path d="M163 248 Q175 240 185 248" fill="#c8a030"/>
+          <!-- rasgos delicados -->
+          <circle cx="159" cy="272" r="2.5" fill="#8a5040" opacity="0.8"/>
+          <circle cx="172" cy="272" r="2.5" fill="#8a5040" opacity="0.8"/>
+          <path d="M160 280 Q165 284 170 280" stroke="#c06060" stroke-width="1.5" fill="none"/>
+          <!-- brazo izquierdo -->
+          <path d="M132 310 Q108 298 90 302" stroke="#f0c8a0" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <!-- CUPIDO -->
+          <circle cx="72" cy="295" r="18" fill="#f5d0b0"/>
+          <path d="M60 308 Q72 330 84 308" fill="#f5d0b0"/>
+          <ellipse cx="72" cy="286" rx="16" ry="9" fill="#d8a860"/>
+          <!-- alas cupido -->
+          <path d="M56 296 Q38 272 50 260 Q62 278 72 292" fill="#e8d0f8" opacity="0.75"/>
+          <path d="M88 296 Q106 272 94 260 Q82 278 72 292" fill="#e8d0f8" opacity="0.75"/>
+          <!-- perlas y joyas -->
+          <circle cx="315" cy="390" r="5" fill="#f8f2e0" opacity="0.9"/>
+          <circle cx="328" cy="402" r="4" fill="#f0e8d0" opacity="0.9"/>
+          <circle cx="336" cy="388" r="3.5" fill="#f8f2e0" opacity="0.9"/>
+          <circle cx="308" cy="408" r="3" fill="#f8f0d8"/>
+          <!-- flores decorativas -->
+          <circle cx="350" cy="340" r="9" fill="#e85878" opacity="0.7"/>
+          <circle cx="365" cy="356" r="7" fill="#f098b0" opacity="0.7"/>
+          <circle cx="342" cy="358" r="6" fill="#e85878" opacity="0.6"/>
+          <circle cx="358" cy="338" r="5" fill="#f5b0c0" opacity="0.6"/>
+          <!-- velo / tela volando -->
+          <path d="M240 240 Q310 180 360 160 Q370 200 320 240 Q290 250 250 260Z" fill="#f0e0d0" opacity="0.35"/>
+          <!-- luz central suave -->
+          <ellipse cx="195" cy="310" rx="120" ry="80" fill="#fff8f0" opacity="0.1"/>
+        </svg>
+
+        <!-- HOTSPOTS BOUCHER -->
+        <div class="hs hs-gold" style="top:14%;left:62%;" onclick="togglePop('pop-b1')">1
+          <div class="hs-popup" id="pop-b1">
+            <button class="pop-close" onclick="closePop('pop-b1',event)">×</button>
+            <p class="pop-title">Paleta Rococó</p>
+            <p class="pop-text">Rosas, celestes, dorados y blancos nacarados. La paleta no tiene sombras duras: todo es armonía sensorial. El color es en sí mismo un placer visual.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-gold" style="top:55%;left:36%;" onclick="togglePop('pop-b2')">2
+          <div class="hs-popup" id="pop-b2">
+            <button class="pop-close" onclick="closePop('pop-b2',event)">×</button>
+            <p class="pop-title">Venus — el cuerpo como objeto</p>
+            <p class="pop-text">El cuerpo femenino está idealizado al extremo: carnoso, sin imperfección, modelado para el deleite visual del mecenas que encargó la obra. No actúa ni sufre: existe para ser contemplado.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-gold" style="top:50%;left:14%;" onclick="togglePop('pop-b3')">3
+          <div class="hs-popup" id="pop-b3">
+            <button class="pop-close" onclick="closePop('pop-b3',event)">×</button>
+            <p class="pop-title">Cupido y el espejo</p>
+            <p class="pop-text">El amorcillo sostiene el espejo para que Venus —y la aristocrática propietaria de la obra— se contemplen. El espejo es símbolo de autocomplacencia: el Rococó celebra la belleza sin cuestionarla.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-gold" style="top:8%;left:25%;" onclick="togglePop('pop-b4')">4
+          <div class="hs-popup" id="pop-b4">
+            <button class="pop-close" onclick="closePop('pop-b4',event)">×</button>
+            <p class="pop-title">Espacio irreal</p>
+            <p class="pop-text">La escena no ocurre en ningún lugar concreto. Nubes, cortinas y telas crean un espacio celestial de fantasía. No hay arquitectura, no hay suelo real. El Rococó inventa mundos sin rozar la tierra.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-gold" style="top:68%;left:78%;" onclick="togglePop('pop-b5')">5
+          <div class="hs-popup" id="pop-b5">
+            <button class="pop-close" onclick="closePop('pop-b5',event)">×</button>
+            <p class="pop-title">Flores y perlas — decoración total</p>
+            <p class="pop-text">Flores, perlas y telas suntuosas rodean a Venus. No hay un solo elemento que incomode la vista. Esta ornamentación total es la firma del Rococó: un arte que rechaza cualquier aspereza visual o moral.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel info -->
+      <div class="info-panel">
+        <div class="hint-bar">
+          <div class="hint-dot" style="background:var(--gold);color:var(--ink)">●</div>
+          Tocá los círculos dorados sobre la imagen para explorar la obra en detalle
+        </div>
+
+        <div class="ficha">
+          <p class="ficha-title">Ficha técnica</p>
+          <div class="ficha-row"><span class="ficha-key">Autor</span><span class="ficha-val">François Boucher (París, 1703–1770)</span></div>
+          <div class="ficha-row"><span class="ficha-key">Año</span><span class="ficha-val">1751</span></div>
+          <div class="ficha-row"><span class="ficha-key">Técnica</span><span class="ficha-val">Óleo sobre lienzo</span></div>
+          <div class="ficha-row"><span class="ficha-key">Dimensiones</span><span class="ficha-val">108,3 × 85,1 cm</span></div>
+          <div class="ficha-row"><span class="ficha-key">Ubicación</span><span class="ficha-val">The Metropolitan Museum of Art, Nueva York</span></div>
+          <div class="ficha-row"><span class="ficha-key">Mecenas</span><span class="ficha-val">Madame de Pompadour, favorita de Luis XV</span></div>
+        </div>
+
+        <div class="context-card">
+          <p class="ficha-title" style="font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:0.8rem;">Contexto de producción</p>
+          <p>Madame de Pompadour encargó esta obra para decorar los aposentos privados del Palacio de Versalles. Venus es también ella: una manera de representarse como diosa, como poder, como belleza intemporal.</p>
+          <p>El arte Rococó era un arte <strong>privado y exclusivo</strong>. Esta obra fue pintada para un cuarto de palacio. El pueblo común jamás la vio. Eso es exactamente lo que la Ilustración nunca le perdonó.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DAVID ══════════════════════════════════════════════════════ -->
+<div class="obra-section neoclasico" id="david">
+  <div class="obra-inner">
+    <div class="obra-header">
+      <div class="obra-number">02</div>
+      <div class="obra-title-block">
+        <span class="tag">Neoclasicismo</span>
+        <h2>La muerte de Marat</h2>
+        <p class="autor">Jacques-Louis David &nbsp;·&nbsp; 1793 &nbsp;·&nbsp; Musées Royaux des Beaux-Arts, Bruselas</p>
+      </div>
+    </div>
+
+    <div class="obra-layout">
+      <!-- imagen con hotspots -->
+      <div class="img-wrapper">
+        <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;border-radius:4px;">
+          <!-- fondo negro absoluto -->
+          <rect width="400" height="520" fill="#0D0D10"/>
+          <rect width="400" height="220" fill="#1A1A22"/>
+          <!-- gradiente suave fondo superior -->
+          <rect width="400" height="180" fill="#222230" opacity="0.5"/>
+          <!-- bañera de madera -->
+          <rect x="40" y="280" width="320" height="200" rx="8" fill="#5A4A30"/>
+          <rect x="46" y="286" width="308" height="194" rx="6" fill="#3A2A18"/>
+          <!-- tela verde exterior -->
+          <rect x="40" y="272" width="320" height="26" rx="6" fill="#4A6840"/>
+          <!-- sábana interior blanca -->
+          <path d="M52 305 Q200 292 348 305 L348 475 L52 475Z" fill="#E8E2D4"/>
+          <!-- MARAT recostado -->
+          <!-- sábana que cubre parte inferior -->
+          <path d="M60 340 Q200 325 340 340 L340 475 L60 475Z" fill="#F0EAE0"/>
+          <!-- torso visible -->
+          <path d="M90 295 Q200 278 295 290 L295 340 Q200 330 90 340Z" fill="#C8A878"/>
+          <!-- brazo derecho colgando -->
+          <path d="M275 310 Q310 340 340 375" stroke="#C0A070" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <!-- pluma en mano -->
+          <path d="M338 372 Q350 360 364 345" stroke="#D8C880" stroke-width="2.5" fill="none"/>
+          <path d="M338 372 Q342 385 336 392" stroke="#C8B870" stroke-width="2" fill="none"/>
+          <!-- brazo izquierdo con carta -->
+          <path d="M125 308 Q98 328 74 355" stroke="#C0A070" stroke-width="16" stroke-linecap="round" fill="none"/>
+          <!-- carta en mano izq -->
+          <rect x="44" y="350" width="42" height="30" rx="3" fill="#F0E8D0" transform="rotate(-15,65,365)"/>
+          <line x1="52" y1="358" x2="80" y2="354" stroke="#A09080" stroke-width="0.8"/>
+          <line x1="52" y1="364" x2="80" y2="360" stroke="#A09080" stroke-width="0.8"/>
+          <line x1="52" y1="370" x2="76" y2="367" stroke="#A09080" stroke-width="0.8"/>
+          <!-- cabeza Marat -->
+          <ellipse cx="200" cy="278" rx="36" ry="28" fill="#C8A878"/>
+          <!-- vendaje en cabeza -->
+          <rect x="166" y="258" width="70" height="18" rx="8" fill="#F0EADA" opacity="0.9"/>
+          <!-- rasgos faciales sufrientes -->
+          <ellipse cx="187" cy="281" rx="5" ry="3.5" fill="#8A6050" opacity="0.55"/>
+          <ellipse cx="212" cy="281" rx="5" ry="3.5" fill="#8A6050" opacity="0.55"/>
+          <path d="M190 292 Q200 296 210 292" stroke="#A07060" stroke-width="1.2" fill="none"/>
+          <!-- herida sutil -->
+          <ellipse cx="230" cy="315" rx="14" ry="9" fill="#7A1818" opacity="0.45"/>
+          <ellipse cx="226" cy="310" rx="7" ry="6" fill="#9A2020" opacity="0.5"/>
+          <!-- cajón de madera escritorio -->
+          <rect x="240" y="258" width="130" height="20" rx="4" fill="#6A4820"/>
+          <rect x="244" y="260" width="122" height="14" rx="3" fill="#7A5830"/>
+          <!-- tintero -->
+          <ellipse cx="348" cy="256" rx="12" ry="7" fill="#282020"/>
+          <ellipse cx="348" cy="252" rx="9" ry="5" fill="#1A1414"/>
+          <!-- inscripción cajón -->
+          <text x="252" y="272" font-size="7.5" fill="#C0A860" font-family="Georgia, serif" opacity="0.85">À Marat — David</text>
+          <!-- luz dramática desde izquierda -->
+          <ellipse cx="170" cy="310" rx="130" ry="90" fill="#F0E8D0" opacity="0.07"/>
+          <!-- sombra profunda arriba -->
+          <rect width="400" height="140" fill="#050508" opacity="0.65"/>
+          <!-- sombra lados -->
+          <rect width="40" height="520" fill="#050508" opacity="0.5"/>
+          <rect x="360" width="40" height="520" fill="#050508" opacity="0.45"/>
+        </svg>
+
+        <!-- HOTSPOTS DAVID -->
+        <div class="hs hs-blue" style="top:8%;left:50%;" onclick="togglePop('pop-d1')">1
+          <div class="hs-popup blue-border" id="pop-d1">
+            <button class="pop-close" onclick="closePop('pop-d1',event)">×</button>
+            <p class="pop-title">Fondo negro absoluto</p>
+            <p class="pop-text">No hay paisaje, no hay decoración: solo vacío. Ese negro ocupa la mitad del cuadro y pesa como una lápida. Es la negación total del espacio irreal y fantasioso del Rococó.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-blue" style="top:45%;left:48%;" onclick="togglePop('pop-d2')">2
+          <div class="hs-popup blue-border" id="pop-d2">
+            <button class="pop-close" onclick="closePop('pop-d2',event)">×</button>
+            <p class="pop-title">La postura — Pietà laica</p>
+            <p class="pop-text">El cuerpo lánguido de Marat cita conscientemente los Descendimientos de Cristo y las Pietàs del Renacimiento. David lo convierte en mártir laico: el primer héroe de la Revolución.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-blue" style="top:62%;left:15%;" onclick="togglePop('pop-d3')">3
+          <div class="hs-popup blue-border" id="pop-d3">
+            <button class="pop-close" onclick="closePop('pop-d3',event)">×</button>
+            <p class="pop-title">La carta — prueba del crimen</p>
+            <p class="pop-text">En la mano izquierda, Marat sostiene la carta de Charlotte Corday que le sirvió de pretexto para entrar. Es un documento real: David insiste en la verdad factual, no en la fantasía.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-blue" style="top:62%;left:78%;" onclick="togglePop('pop-d4')">4
+          <div class="hs-popup blue-border" id="pop-d4">
+            <button class="pop-close" onclick="closePop('pop-d4',event)">×</button>
+            <p class="pop-title">La pluma — muerto trabajando</p>
+            <p class="pop-text">En la mano derecha, todavía la pluma. Marat murió mientras escribía por el pueblo. David construye la imagen del revolucionario que no descansa ni ante la muerte.</p>
+          </div>
+        </div>
+
+        <div class="hs hs-blue" style="top:52%;left:62%;" onclick="togglePop('pop-d5')">5
+          <div class="hs-popup blue-border" id="pop-d5">
+            <button class="pop-close" onclick="closePop('pop-d5',event)">×</button>
+            <p class="pop-title">El cajón de madera</p>
+            <p class="pop-text">El cajón tosco con el tintero simple es la declaración política más poderosa del cuadro. Marat no vivía en un palacio. Era uno de los suyos. El contraste con Versalles es deliberado y brutal.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel info -->
+      <div class="info-panel">
+        <div class="hint-bar">
+          <div class="hint-dot" style="background:var(--blue-mid);color:#fff">●</div>
+          Tocá los círculos azules sobre la imagen para explorar la obra en detalle
+        </div>
+
+        <div class="ficha">
+          <p class="ficha-title">Ficha técnica</p>
+          <div class="ficha-row"><span class="ficha-key">Autor</span><span class="ficha-val">Jacques-Louis David (París, 1748 – Bruselas, 1825)</span></div>
+          <div class="ficha-row"><span class="ficha-key">Año</span><span class="ficha-val">1793</span></div>
+          <div class="ficha-row"><span class="ficha-key">Técnica</span><span class="ficha-val">Óleo sobre lienzo</span></div>
+          <div class="ficha-row"><span class="ficha-key">Dimensiones</span><span class="ficha-val">165 × 128 cm</span></div>
+          <div class="ficha-row"><span class="ficha-key">Ubicación</span><span class="ficha-val">Musées Royaux des Beaux-Arts, Bruselas</span></div>
+          <div class="ficha-row"><span class="ficha-key">Mecenas</span><span class="ficha-val">La Convención Nacional revolucionaria</span></div>
+        </div>
+
+        <div class="context-card">
+          <p class="ficha-title" style="font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;color:#7AA8D8;margin-bottom:0.8rem;">Contexto de producción</p>
+          <p>El 13 de julio de 1793, Charlotte Corday asesinó a Marat en su bañera medicinal. David —diputado jacobino y amigo personal de Marat— recibió el encargo de la Convención Nacional de inmortalizar el momento.</p>
+          <p>La obra fue exhibida en el Louvre pocas semanas después y reproducida masivamente en grabados. Por primera vez, una obra de este nivel <strong>llegaba al pueblo</strong>. El arte dejaba los palacios.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARACIÓN ════════════════════════════════════════════════ -->
+<div class="compare-section" id="comparacion">
+  <div class="compare-inner">
+    <div class="section-label">Análisis formal</div>
+    <h2 class="section-title">Las dos obras frente a frente</h2>
+    <p class="section-body">Cada decisión visual es una declaración ideológica. Comparar estas obras es leer el siglo XVIII.</p>
+
+    <div class="compare-grid">
+      <div class="compare-col-head cch-left">La toilette de Venus · Boucher</div>
+      <div></div>
+      <div class="compare-col-head cch-right">La muerte de Marat · David</div>
+
+      <div class="c-left">Rosa empolvado, azul celeste, dorado suave, blanco nacarado. La luz envuelve sin proyectar sombras. Todo es armonía placentera.</div>
+      <div class="c-mid">Color</div>
+      <div class="c-right">Negro absoluto, blanco espectral, un solo toque de rojo oscuro. Claroscuro heredero de Caravaggio. El color produce duelo, no placer.</div>
+
+      <div class="c-left">Curvas sinuosas y diagonales relajadas. La composición fluye sin tensión, como las telas que rodean a Venus.</div>
+      <div class="c-mid">Línea</div>
+      <div class="c-right">Horizontales rígidas que refuerzan la quietud de la muerte. El cuerpo corta el espacio con frialdad escultórica.</div>
+
+      <div class="c-left">Celestial e irreal: nubes, cortinas, jardín de fantasía. No existe en ningún lugar concreto. El Rococó inventa mundos.</div>
+      <div class="c-mid">Espacio</div>
+      <div class="c-right">Real e identificable: la bañera donde Marat trabajaba. El cajón de madera, el tintero. La verdad sin adornos.</div>
+
+      <div class="c-left">Cuerpo idealizado y carnoso, objeto de contemplación placentera. No actúa: existe para ser admirado.</div>
+      <div class="c-mid">Figura</div>
+      <div class="c-right">Cuerpo lánguido y herido, testimonio político. No es hermoso: es verdadero. Y esa verdad es una declaración.</div>
+
+      <div class="c-left">La belleza y el amor como valores supremos. Arte privado para quien lo encargó. Sin mensaje moral ni político.</div>
+      <div class="c-mid">Función</div>
+      <div class="c-right">Crear un mártir y legitimar la Revolución. Arte público para todos los ciudadanos. Con urgencia política explícita.</div>
+
+      <div class="c-left">La aristocracia privada: Madame de Pompadour. Solo la ven los privilegiados de Versalles.</div>
+      <div class="c-mid">Mecenas</div>
+      <div class="c-right">El Estado revolucionario: la Convención Nacional. Reproducida en grabados, llega a todo el pueblo francés.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONCLUSIÓN ═════════════════════════════════════════════════ -->
+<div id="conclusion">
+  <div class="conclusion">
+    <div class="section-label" style="text-align:center">Reflexión final</div>
+    <blockquote>"El arte nunca es neutro: siempre refleja quién tiene el poder, quién mira y quién no, qué historias se consideran dignas de ser contadas."</blockquote>
+    <p>Cuarenta y dos años separan estas dos obras. Entre ellas está la Ilustración, la Revolución, la guillotina y el nacimiento del ciudadano como sujeto político.</p>
+    <p>La <em>toilette de Venus</em> es el arte de quienes no querían ver que el mundo podía cambiar. <em>La muerte de Marat</em> es el arte de quienes ya lo estaban cambiando.</p>
+    <p>El siglo XVIII comenzó creyendo en el derecho divino de los reyes. Y terminó guillotinándolos. El arte estuvo ahí en cada paso: celebrando primero, cuestionando después, y finalmente construyendo el imaginario de un mundo nuevo.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<footer>
+  Historia del Arte y el Diseño III — Actividad N° 2 &nbsp;·&nbsp;
+  Obras en <a href="https://www.metmuseum.org" target="_blank">metmuseum.org</a> y
+  <a href="https://www.fine-arts-museum.be" target="_blank">fine-arts-museum.be</a>
+</footer>
+
+<script>
+  function togglePop(id) {
+    const all = document.querySelectorAll('.hs-popup');
+    all.forEach(p => { if (p.id !== id) p.classList.remove('active'); });
+    document.getElementById(id).classList.toggle('active');
+  }
+  function closePop(id, e) {
+    e.stopPropagation();
+    document.getElementById(id).classList.remove('active');
+  }
+  // cerrar al hacer click fuera
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.hs')) {
+      document.querySelectorAll('.hs-popup').forEach(p => p.classList.remove('active'));
+    }
+  });
+</script>
+</body>
+</html>
